@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminator1 Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg: #0a0a0c;
+--card-bg: #131313;
+--card-border: #232323;
+--primary: #6366f1;
+--discord: #5865F2;
+--discord-hover: #4752c4;
+--text-main: #e5e5e5;
+--text-muted: #666;
+--success: #4CAF50;
+--danger: #ef4444;
+--radius: 4px;
+}
+* {
+margin: 0; padding: 0; box-sizing: border-box;
+font-family: 'Space Grotesk', sans-serif;
+user-select: none; -webkit-user-select: none;
+}
+input, textarea, [contenteditable="true"], .gate-input, .gate-input::placeholder, .search-input, .search-input::placeholder {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    -ms-user-select: text !important;
+}
+html { width: 100%; overflow-x: hidden; }
+body {
+width: 100%; background-color: var(--bg); color: var(--text-main); min-height: 100vh;
+display: flex; flex-direction: column;
+background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.08) 0%, transparent 40%);
+overflow-x: hidden;
+}
+body.locked { overflow: hidden; }
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: var(--bg); } ::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 4px; }
+a { text-decoration: none; color: inherit; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 24px 40px; max-width: 1400px; margin: 0 auto; width: 100%; position: relative; z-index: 10; }
+.logo-container { display: flex; align-items: center; font-weight: 700; font-size: 1.4rem; letter-spacing: 0.3px; color: var(--text-main); }
+nav { display: flex; gap: 28px; font-size: 0.95rem; font-weight: 600; flex-wrap: wrap; }
+nav a { color: var(--text-muted); transition: color 0.2s; position: relative; padding-bottom: 4px; cursor: pointer; }
+nav a:hover, nav a.active { color: var(--text-main); }
+nav a.active::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--primary), #818cf8); border-radius: 3px; box-shadow: 0 0 10px rgba(99, 102, 241, 0.6); }
+.header-actions { display: flex; align-items: center; gap: 15px; }
+.discord-btn { background: var(--primary); color: #fff; padding: 10px 20px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; cursor: pointer; border: 1px solid var(--primary); }
+.gear-btn { background: var(--card-bg); color: #fff; width: 42px; height: 42px; border-radius: 6px; border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; flex-shrink: 0; overflow: hidden; }
+.gear-btn:hover { background: #1a1a1a; } .gear-btn svg { width: 22px; height: 22px; fill: currentColor; }
+.gear-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 40px 20px 80px; max-width: 1200px; margin: 0 auto; width: 100%; }
+.hero-title { font-size: 4.5rem; font-weight: 700; text-align: center; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.1; background: linear-gradient(180deg, #ffffff, #aaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-subtitle { color: var(--text-muted); font-size: 1.1rem; text-align: center; margin-bottom: 40px; max-width: 600px; line-height: 1.6; }
+.support-text { margin-top: 20px; margin-bottom: 40px; text-align: center; color: var(--text-muted); font-size: 0.95rem; }
+.support-text a { color: var(--primary); font-weight: 600; transition: color 0.2s; } .support-text a:hover { color: #818cf8; text-decoration: underline; }
+.script-area { width: 100%; max-width: 800px; margin-bottom: 20px; display: flex; flex-direction: column; align-items: center; }
+.action-btn { background: var(--primary); color: #ffffff; border: 1px solid var(--primary); padding: 14px 36px; border-radius: 6px; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(99, 102, 241, 0.2); }
+.script-box { display: none; width: 100%; background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 4px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); position: relative; }
+.script-box.visible { display: flex; }
+.script-code { flex: 1; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: #d4d4d8; line-height: 1.5; word-break: break-all; padding: 8px; background: #0a0a0a; border-radius: 4px; }
+.copy-btn { background-color: var(--success); color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer; margin-left: 12px; align-self: center; white-space: nowrap; }
+.stats-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 800px; margin-bottom: 50px; }
+.stat-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 4px; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.stat-box-value { font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.stat-box-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+.header-section { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-bottom: 40px; gap: 20px; flex-wrap: wrap; }
+.title-area { display: flex; flex-direction: column; gap: 8px; }
+.games-count-wrapper { display: flex; align-items: center; gap: 10px; }
+.games-count-icon { width: 24px; height: 24px; fill: var(--text-main); }
+.games-count { font-size: 1rem; font-weight: 600; color: var(--text-muted); }
+.search-container { position: relative; width: 100%; max-width: 320px; }
+.search-input { width: 100%; background-color: var(--card-bg); border: 1px solid var(--card-border); color: #fff; padding: 14px 16px 14px 46px; border-radius: 6px; font-size: 0.95rem; font-weight: 500; outline: none; box-shadow: none; }
+.search-input:focus { border-color: var(--card-border); outline: none; box-shadow: none; } .search-input::placeholder { color: var(--text-muted); }
+.search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 20px; height: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; width: 100%; }
+.card { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; padding: 12px; width: 100%; }
+.card-image { width: 100%; aspect-ratio: 1 / 1; border-radius: 4px; overflow: hidden; margin-bottom: 12px; background-color: #1e1e24; cursor: zoom-in; }
+.card-image img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.card-content { display: flex; flex-direction: column; gap: 4px; }
+.game-title { font-weight: 700; font-size: 1rem; letter-spacing: -0.3px; color: var(--text-main); }
+.game-playing { font-size: 0.75rem; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; }
+.status-row { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background-color: var(--success); }
+.card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.btn-getkey { background-color: #2a2a2a; color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; border: 1px solid #2a2a2a; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: fit-content; text-decoration: none; }
+.btn-getkey:hover { background-color: #1a1a1a; border-color: #3a3a3a; } .btn-getkey svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+.image-modal, .features-modal, .profile-modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(10, 10, 12, 0.95); backdrop-filter: blur(8px); justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+.image-modal.active, .features-modal.active, .profile-modal.active { display: flex; opacity: 1; }
+.image-modal img { max-width: 90%; max-height: 90%; object-fit: contain; border-radius: 4px; box-shadow: 0 0 50px rgba(0,0,0,0.8); }
+.features-modal .modal-content, .profile-modal .modal-content { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 4px; padding: 32px; max-width: 500px; width: 90%; text-align: center; position: relative; }
+.features-modal .modal-title, .profile-modal .modal-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 24px; color: var(--text-main); }
+.features-list { display: flex; flex-direction: column; gap: 12px; text-align: left; max-height: 60vh; overflow-y: auto; padding-right: 10px; }
+.features-list::-webkit-scrollbar { width: 4px; } .features-list::-webkit-scrollbar-thumb { background: #3a3a48; border-radius: 4px; }
+.feature-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.95rem; color: var(--text-muted); font-weight: 500; }
+.feature-bullet { width: 6px; height: 6px; background-color: var(--text-main); border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+.gate { position: fixed; inset: 0; z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 16px; background-color: var(--bg); background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.08) 0%, transparent 40%); }
+.gate.hidden { display: none; }
+.gate-card { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 4px; padding: 36px 28px; width: 100%; max-width: 440px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.gate-logo { font-weight: 700; font-size: 1.4rem; text-align: center; margin-bottom: 8px; color: #fff; }
+.gate-sub { color: var(--text-muted); text-align: center; font-size: 0.9rem; margin-bottom: 24px; }
+.gate-field { margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+.gate-field label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+.email-row { display: flex; gap: 8px; align-items: stretch; width: 100%; min-width: 0; }
+.email-row .input-icon-wrap { flex: 1 1 0; min-width: 0; }
+.input-icon-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+.input-icon-wrap .input-left-icon { position: absolute; left: 13px; width: 18px; height: 18px; color: var(--text-muted); pointer-events: none; flex-shrink: 0; }
+.input-icon-wrap .gate-input { padding-left: 40px; }
+.password-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+.password-wrap .gate-input { padding-right: 44px; }
+.eye-btn { position: absolute; right: 10px; background: transparent; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 4px; outline: none; }
+.eye-btn:hover { color: var(--text-main); }
+.eye-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gate-form-mode[hidden], [hidden] { display: none !important; }
+.gate-input { width: 100%; background-color: #0a0a0a; border: 1px solid var(--card-border); color: #fff; padding: 12px 14px; border-radius: 6px; font-size: 0.95rem; font-weight: 500; outline: none; box-shadow: none; caret-color: #fff; }
+.gate-input::placeholder { color: var(--text-muted); opacity: 1; } .gate-input:focus { border-color: var(--card-border); outline: none; box-shadow: none; }
+.gate-btn { width: 100%; background: var(--success); color: #fff; border: 1px solid var(--success); padding: 13px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer; margin-top: 8px; }
+.gate-btn:hover { background: #388e3c; border-color: #388e3c; } .gate-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.gate-btn.green-btn { background: var(--success); border-color: var(--success); color: #fff; }
+.gate-btn.green-btn:hover { background: #388e3c; border-color: #388e3c; }
+.gate-btn.discord-auth-btn { background: var(--discord); border-color: var(--discord); color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+.gate-btn.discord-auth-btn:hover { background: var(--discord-hover); border-color: var(--discord-hover); }
+.code-btn { width: auto; margin-top: 0; padding: 0 12px; white-space: nowrap; font-size: 0.75rem; min-width: 90px; }
+.gate-msg { padding: 10px 14px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 16px; display: none; }
+.gate-msg.error { display: block; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--danger); }
+.gate-msg.success { display: block; background: rgba(76, 175, 80, 0.12); border: 1px solid rgba(76, 175, 80, 0.35); color: var(--success); }
+.gate-footer-link { text-align: center; margin-top: 18px; font-size: 0.85rem; color: var(--text-muted); }
+.gate-footer-link a { color: var(--primary); font-weight: 600; cursor: pointer; } .gate-footer-link a:hover { text-decoration: underline; }
+.captcha-container { display: flex; justify-content: center; margin-bottom: 8px; min-height: 78px; }
+
+.setup-preview-box { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 18px; }
+.setup-avatar-preview { width: 84px; height: 84px; border-radius: 50%; border: 2px solid var(--card-border); background: #0a0a0a; object-fit: cover; display: block; }
+.avatar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 4px; }
+.avatar-option { width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; border: none; overflow: hidden; cursor: pointer; background: #0a0a0a; padding: 0; outline: none; box-shadow: none; }
+.avatar-option:hover, .avatar-option:focus, .avatar-option:active, .avatar-option.selected { border: none; outline: none; box-shadow: none; background: #0a0a0a; }
+.avatar-option img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.upload-avatar-btn { width: 100%; background: #0a0a0a; border: 1px dashed var(--card-border); color: var(--text-main); padding: 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; margin-top: 8px; text-align: center; outline: none; box-shadow: none; }
+.upload-avatar-btn:hover, .upload-avatar-btn:focus, .upload-avatar-btn:active { border-color: var(--card-border); background: #0a0a0a; outline: none; box-shadow: none; }
+
+.profile-header-box { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 20px; }
+.profile-avatar-img { width: 76px; height: 76px; border-radius: 50%; border: 2px solid var(--card-border); object-fit: cover; background: #0a0a0a; cursor: pointer; }
+.change-avatar-btn { background: #0a0a0a; border: 1px solid var(--card-border); color: var(--text-main); padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.change-avatar-btn:hover { border-color: var(--primary); }
+.profile-info { display: flex; flex-direction: column; gap: 12px; text-align: left; margin-bottom: 24px; }
+.profile-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: #0a0a0a; border-radius: 6px; border: 1px solid var(--card-border); min-width: 0; }
+.profile-row.clickable-id { cursor: pointer; }
+.profile-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); flex-shrink: 0; }
+.profile-value { font-size: 0.9rem; font-weight: 600; color: var(--text-main); user-select: text; -webkit-user-select: text; overflow-wrap: anywhere; word-break: break-word; text-align: right; min-width: 0; }
+.profile-actions { display: flex; gap: 10px; flex-direction: column; }
+.profile-btn { width: 100%; padding: 12px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer; border: none; }
+.profile-btn.login { background: var(--success); color: #fff; }
+.profile-btn.logout { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: var(--danger); }
+.profile-btn.tab { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main); margin-bottom: 10px; }
+.profile-btn.tab:hover { background: #1a1a1a; border-color: #3a3a3a; }
+.profile-btn:hover { opacity: 0.9; }
+.users-tab-view { display: none; flex-direction: column; gap: 12px; max-height: 400px; overflow-y: auto; padding-right: 5px; }
+.users-tab-view.active { display: flex; }
+.user-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: #0a0a0a; border-radius: 4px; border: 1px solid var(--card-border); font-size: 0.9rem; cursor: pointer; outline: none; box-shadow: none; }
+.user-item:hover, .user-item:focus, .user-item:active { background: #0a0a0a; border-color: var(--card-border); outline: none; box-shadow: none; }
+.user-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.user-avatar-thumb { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: #131313; flex-shrink: 0; }
+.user-name { color: var(--text-main); font-weight: 700; overflow-wrap: anywhere; }
+.user-id { color: var(--text-muted); font-size: 0.8rem; flex-shrink: 0; }
+.back-to-profile { display: none; width: 100%; padding: 10px; background: transparent; border: 1px solid var(--card-border); color: var(--text-muted); border-radius: 6px; cursor: pointer; margin-bottom: 8px; font-size: 0.85rem; }
+.back-to-profile:hover { color: var(--text-main); border-color: var(--text-muted); }
+.back-to-profile.active { display: block; }
+@media (max-width: 768px) {
+body { width: 100%; }
+header { flex-direction: column; flex-wrap: nowrap; gap: 14px; padding: 18px 14px; width: 100%; }
+.logo-container, .header-actions, nav { width: 100%; justify-content: center; }
+.logo-container { order: 1; } .header-actions { order: 2; }
+nav { order: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 18px; margin-top: 0; font-size: 0.85rem; }
+main { padding: 28px 14px 56px; }
+.header-section { flex-direction: column; align-items: stretch; }
+.search-container { max-width: 100%; }
+.hero-title { font-size: clamp(2rem, 9vw, 2.5rem); }
+.stats-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stat-box { padding: 18px 10px; min-width: 0; }
+.stat-box-value { font-size: clamp(1.25rem, 6vw, 2rem); }
+.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.card { min-width: 0; padding: 9px; }
+.card-actions { gap: 6px; }
+.btn-getkey { max-width: 100%; padding: 8px 9px; }
+.gate { padding: 12px; }
+.gate-card { padding: 26px 18px; max-height: calc(100dvh - 24px); overflow-y: auto; }
+.email-row { flex-direction: column; }
+.code-btn { width: 100%; min-height: 42px; }
+.captcha-container { overflow: hidden; }
+.script-box { flex-direction: column; gap: 10px; }
+.copy-btn { margin: 0; width: 100%; }
+.features-modal .modal-content, .profile-modal .modal-content { padding: 20px 14px; width: 94%; }
+.profile-row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px; }
+.profile-value { text-align: left; font-size: 0.85rem; }
+}
+@media (max-width: 380px) {
+.stats-overview, .grid { grid-template-columns: 1fr; }
+nav { gap: 10px 14px; }
+.gate-card { padding: 22px 14px; }
+}
+</style>
+</head>
+<body class="locked">
+<div class="gate" id="gate">
+<div class="gate-card">
+<div class="gate-logo">Terminator1 Hub</div>
+<div class="gate-sub" id="gateSub">Register to continue</div>
+<div class="gate-msg" id="gateMsg"></div>
+
+<form id="gateForm" class="gate-form-mode">
+<div class="gate-field"><label for="gateName">Name</label><input type="text" id="gateName" class="gate-input" placeholder="Enter your name" autocomplete="username" required></div>
+<div class="gate-field">
+<label for="gateEmail">Email</label>
+<div class="email-row">
+<div class="input-icon-wrap">
+<svg class="input-left-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+<input type="email" id="gateEmail" class="gate-input" placeholder="Enter your email" autocomplete="email" required>
+</div>
+<button type="button" id="sendCodeBtn" class="gate-btn code-btn">Send Code</button>
+</div>
+</div>
+<div class="gate-field"><label for="gateCode">Verification code</label><input type="text" id="gateCode" class="gate-input" placeholder="Enter code" inputmode="numeric" autocomplete="one-time-code" required></div>
+<div class="gate-field">
+<label for="gatePassword">Password</label>
+<div class="password-wrap input-icon-wrap">
+<svg class="input-left-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+<input type="password" id="gatePassword" class="gate-input" placeholder="Create a password" autocomplete="new-password" required>
+<button type="button" class="eye-btn" data-target="gatePassword" title="Show password" aria-label="Show password">
+<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+</div>
+<div class="gate-field"><label>Captcha</label><div class="captcha-container" id="captchaContainerReg"></div></div>
+<button type="submit" class="gate-btn green-btn" id="registerBtn">Register</button>
+<a href="https://discord.com/oauth2/authorize?client_id=1466107675723960341&response_type=code&redirect_uri=https%3A%2F%2Fterminator1-hub.wasmer.app%2F&scope=email+identify+guilds+guilds.join" class="gate-btn discord-auth-btn" id="discordRegBtn">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4C14.81 4.33 14.6 4.78 14.44 5.14C12.85 4.9 11.27 4.9 9.7 5.14C9.54 4.78 9.32 4.33 9.13 4C7.63 4.26 6.19 4.71 4.86 5.33C2.14 9.39 1.4 13.36 1.77 17.27C3.56 18.6 5.31 19.4 7.03 19.93C7.44 19.36 7.81 18.75 8.13 18.11C7.52 17.88 6.94 17.6 6.39 17.27C6.54 17.16 6.68 17.04 6.82 16.92C10.13 18.45 13.78 18.45 17.05 16.92C17.19 17.04 17.33 17.16 17.48 17.27C16.93 17.6 16.35 17.88 15.74 18.11C16.06 18.75 16.43 19.36 16.84 19.93C18.56 19.4 20.31 18.6 22.1 17.27C22.54 12.75 21.37 8.81 19.27 5.33ZM8.31 14.87C7.27 14.87 6.41 13.92 6.41 12.74C6.41 11.56 7.25 10.61 8.31 10.61C9.38 10.61 10.23 11.57 10.21 12.74C10.21 13.92 9.37 14.87 8.31 14.87ZM15.69 14.87C14.65 14.87 13.79 13.92 13.79 12.74C13.79 11.56 14.63 10.61 15.69 10.61C16.76 10.61 17.61 11.57 17.59 12.74C17.59 13.92 16.76 14.87 15.69 14.87Z"/></svg>
+Continue with Discord
+</a>
+</form>
+
+<form id="loginForm" class="gate-form-mode" hidden>
+<div class="gate-field">
+<label for="loginEmail">Email</label>
+<div class="input-icon-wrap">
+<svg class="input-left-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+<input type="email" id="loginEmail" class="gate-input" placeholder="Enter your email" autocomplete="email" required>
+</div>
+</div>
+<div class="gate-field">
+<label for="loginPassword">Password</label>
+<div class="password-wrap input-icon-wrap">
+<svg class="input-left-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+<input type="password" id="loginPassword" class="gate-input" placeholder="Enter your password" autocomplete="current-password" required>
+<button type="button" class="eye-btn" data-target="loginPassword" title="Show password" aria-label="Show password">
+<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+</div>
+<div class="gate-field"><label>Captcha</label><div class="captcha-container" id="captchaContainerLogin"></div></div>
+<button type="submit" class="gate-btn green-btn" id="loginSubmitBtn">Log in</button>
+<a href="https://discord.com/oauth2/authorize?client_id=1466107675723960341&response_type=code&redirect_uri=https%3A%2F%2Fterminator1-hub.wasmer.app%2F&scope=email+identify+guilds+guilds.join" class="gate-btn discord-auth-btn" id="discordLoginBtn">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4C14.81 4.33 14.6 4.78 14.44 5.14C12.85 4.9 11.27 4.9 9.7 5.14C9.54 4.78 9.32 4.33 9.13 4C7.63 4.26 6.19 4.71 4.86 5.33C2.14 9.39 1.4 13.36 1.77 17.27C3.56 18.6 5.31 19.4 7.03 19.93C7.44 19.36 7.81 18.75 8.13 18.11C7.52 17.88 6.94 17.6 6.39 17.27C6.54 17.16 6.68 17.04 6.82 16.92C10.13 18.45 13.78 18.45 17.05 16.92C17.19 17.04 17.33 17.16 17.48 17.27C16.93 17.6 16.35 17.88 15.74 18.11C16.06 18.75 16.43 19.36 16.84 19.93C18.56 19.4 20.31 18.6 22.1 17.27C22.54 12.75 21.37 8.81 19.27 5.33ZM8.31 14.87C7.27 14.87 6.41 13.92 6.41 12.74C6.41 11.56 7.25 10.61 8.31 10.61C9.38 10.61 10.23 11.57 10.21 12.74C10.21 13.92 9.37 14.87 8.31 14.87ZM15.69 14.87C14.65 14.87 13.79 13.92 13.79 12.74C13.79 11.56 14.63 10.61 15.69 10.61C16.76 10.61 17.61 11.57 17.59 12.74C17.59 13.92 16.76 14.87 15.69 14.87Z"/></svg>
+Continue with Discord
+</a>
+</form>
+
+<form id="profileSetupForm" class="gate-form-mode" hidden>
+<div class="setup-preview-box">
+<img id="setupAvatarPreview" class="setup-avatar-preview" src="" alt="Avatar Preview">
+</div>
+<div class="gate-field">
+<label for="setupProfileName">Profile Name</label>
+<input type="text" id="setupProfileName" class="gate-input" placeholder="Choose your display name" required>
+</div>
+<div class="gate-field">
+<label>Avatar</label>
+<div class="avatar-grid" id="avatarGrid"></div>
+<label for="avatarUploadInput" class="upload-avatar-btn">Upload</label>
+<input type="file" id="avatarUploadInput" accept="image/*" hidden>
+</div>
+<button type="submit" class="gate-btn" id="saveProfileSetupBtn">Continue</button>
+</form>
+
+<div class="gate-footer-link" id="registerFooter">Already have an account? <a id="showLoginLink" style="color: var(--success);">Log in</a></div>
+<div class="gate-footer-link" id="loginFooter" hidden>Don't have an account? <a id="showRegisterLink" style="color: var(--success);">Register</a></div>
+</div>
+</div>
+
+<header>
+<div class="logo-container"><a href="index.html" class="logo-text">Terminator1 Hub</a></div>
+<nav>
+<a href="index.html" class="active">Main</a>
+<a href="faq.html">faq</a>
+<a href="supported-executors.html">Supported executors</a>
+<a href="trolling.html">Trolling videos</a>
+<a href="get-key.html">Get Key</a>
+<a href="contacts.html">Socials</a>
+</nav>
+<div class="header-actions">
+<button class="gear-btn" id="accountBtn" title="Account">
+<svg id="accountBtnGearIcon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+<img id="accountBtnAvatar" src="" alt="Avatar" style="display:none;">
+</button>
+<a href="https://discord.gg/4EN6HxXdbV" target="_blank" class="discord-btn">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4C14.81 4.33 14.6 4.78 14.44 5.14C12.85 4.9 11.27 4.9 9.7 5.14C9.54 4.78 9.32 4.33 9.13 4C7.63 4.26 6.19 4.71 4.86 5.33C2.14 9.39 1.4 13.36 1.77 17.27C3.56 18.6 5.31 19.4 7.03 19.93C7.44 19.36 7.81 18.75 8.13 18.11C7.52 17.88 6.94 17.6 6.39 17.27C6.54 17.16 6.68 17.04 6.82 16.92C10.13 18.45 13.78 18.45 17.05 16.92C17.19 17.04 17.33 17.16 17.48 17.27C16.93 17.6 16.35 17.88 15.74 18.11C16.06 18.75 16.43 19.36 16.84 19.93C18.56 19.4 20.31 18.6 22.1 17.27C22.54 12.75 21.37 8.81 19.27 5.33ZM8.31 14.87C7.27 14.87 6.41 13.92 6.41 12.74C6.41 11.56 7.25 10.61 8.31 10.61C9.38 10.61 10.23 11.57 10.21 12.74C10.21 13.92 9.37 14.87 8.31 14.87ZM15.69 14.87C14.65 14.87 13.79 13.92 13.79 12.74C13.79 11.56 14.63 10.61 15.69 10.61C16.76 10.61 17.61 11.57 17.59 12.74C17.59 13.92 16.76 14.87 15.69 14.87Z"/></svg>
+Discord
+</a>
+</div>
+</header>
+<main>
+<h1 class="hero-title">Terminator1 Hub</h1>
+<p class="hero-subtitle">Scripts Roblox</p>
+<div class="script-area">
+<button class="action-btn" id="showScriptBtn">Get Script</button>
+<div class="script-box" id="scriptBox">
+<div class="script-code" id="scriptText">loadstring(game:HttpGet("https://raw.githubusercontent.com/Terminator1hub/Terminator1_Hub/refs/heads/main/Terminator1.lua"))()</div>
+<button class="copy-btn" id="copyBtn">Copy</button>
+</div>
+</div>
+<div class="stats-overview">
+<div class="stat-box"><div class="stat-box-value">5</div><div class="stat-box-label">Supported games:</div></div>
+<div class="stat-box"><div class="stat-box-value">110+</div><div class="stat-box-label">Features</div></div>
+<div class="stat-box"><div class="stat-box-value">9</div><div class="stat-box-label">Supported executors</div></div>
+<div class="stat-box"><div class="stat-box-value">PC + Mobile</div><div class="stat-box-label">Platforms</div></div>
+</div>
+<p class="support-text">You need help? Join <a href="https://discord.gg/4EN6HxXdbV" target="_blank">support channel</a></p>
+<div class="header-section">
+<div class="title-area">
+<h1 class="hero-title" style="font-size: 2.5rem; background: none; -webkit-text-fill-color: var(--text-main);">Supported games</h1>
+<div class="games-count-wrapper">
+<svg class="games-count-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm5 3c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+<span class="games-count">3 games</span>
+</div>
+</div>
+<div class="search-container">
+<svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<input type="text" class="search-input" id="searchInput" placeholder="Search games">
+</div>
+</div>
+<div class="grid" id="gamesGrid">
+<div class="card game-card" data-title="TSB">
+<div class="card-image image-preview-trigger"><img src="https://tr.rbxcdn.com/180DAY-f8865ce7904972a639d64e1770041f35/256/256/Image/Webp/noFilter" alt="TSB Image"></div>
+<div class="card-content"><div class="game-title">TSB</div><div class="game-playing">90+ features</div><div class="status-row"><div class="status-dot"></div>Working</div><div class="card-actions"><a href="get-key.html" class="btn-getkey"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>Get key</a></div></div>
+</div>
+<div class="card game-card" data-title="The Lost Front">
+<div class="card-image image-preview-trigger"><img src="https://plain-eeur-prod-public.komododecks.com/202611/09/a79tveMLPC0qh5Ud5462/image.jpg" alt="The Lost Front Image"></div>
+<div class="card-content"><div class="game-title">The Lost Front</div><div class="game-playing">20 features</div><div class="status-row"><div class="status-dot"></div>Working</div><div class="card-actions"><a href="get-key.html" class="btn-getkey"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>Get key</a><button class="btn-getkey showcase-btn" onclick="openVideo('https://www.youtube.com/embed/dyyogYx5y4g?autoplay=1')"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>Showcase</button><button class="btn-getkey features-btn" onclick="openFeatures('lostfront')"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>Features</button></div></div>
+</div>
+<div class="card game-card" data-title="Spider">
+<div class="card-image image-preview-trigger"><img src="https://tr.rbxcdn.com/180DAY-fb32d5180233429640a086ec943ad24f/500/280/Image/Jpeg/noFilter" alt="Spider Image"></div>
+<div class="card-content"><div class="game-title">Spider</div><div class="game-playing">9 features</div><div class="status-row"><div class="status-dot"></div>Working</div><div class="card-actions"><a href="get-key.html" class="btn-getkey"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>Get key</a><button class="btn-getkey features-btn" onclick="openFeatures('spider')"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>Features</button></div></div>
+</div>
+</div>
+</main>
+<div class="image-modal" id="imageModal"><img src="" id="modalImage" alt="Full Image"></div>
+<div class="features-modal" id="featuresModal"><div class="modal-content"><div class="modal-title" id="featuresModalTitle">Features</div><div class="features-list" id="featuresList"></div></div></div>
+<div class="profile-modal" id="profileModal">
+<div class="modal-content">
+<div class="modal-title">Account Profile</div>
+<div class="profile-header-box" id="profileHeaderBox">
+<img id="profileAvatarImg" class="profile-avatar-img" src="" alt="Profile Avatar" style="display:none;">
+<button type="button" class="change-avatar-btn" id="changeAvatarBtn">Change avatar</button>
+<input type="file" id="profileAvatarUploadInput" accept="image/*" hidden>
+</div>
+<div class="profile-info" id="profileInfo">
+<div class="profile-row"><span class="profile-label">Name</span><span class="profile-value" id="profileName">—</span></div>
+<div class="profile-row clickable-id" id="profileIdRow" title="Click to copy ID"><span class="profile-label">ID</span><span class="profile-value" id="profileId">—</span></div>
+<div class="profile-row"><span class="profile-label">Email</span><span class="profile-value" id="profileEmail">—</span></div>
+</div>
+<div class="profile-actions" id="profileActions">
+<button class="profile-btn tab" id="usersTabBtn">Users Tab</button>
+<button class="profile-btn login" id="profileLoginBtn">Log in</button>
+<button class="profile-btn logout" id="profileLogoutBtn">Log out</button>
+</div>
+<div class="users-tab-view" id="usersTabView">
+<button class="back-to-profile" id="backToProfileBtn">Back to Profile</button>
+<div id="usersListContent" style="display:flex; flex-direction:column; gap:8px;"></div>
+</div>
+</div>
+</div>
+<audio id="clickSound" src="click.mp3" preload="auto"></audio>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script>
+const clickSound = document.getElementById('clickSound');
+document.addEventListener('click', (event) => { const target = event.target.closest('button, a, .image-preview-trigger, .logo-container'); if (!target) return; clickSound.currentTime = 0; clickSound.play().catch(() => {}); }, true);
+const WORKER_URL = 'https://restless-band-a26d.alexavdiienko1234.workers.dev';
+const SESSION_KEY = 'terminator1_session';
+const RECAPTCHA_SITE_KEY = '6Lf6BTQuAAAAAE_WpUu0VzOynqiBw3r-3Lc7noK2';
+const DISCORD_REDIRECT_URI = 'https://terminator1-hub.wasmer.app/';
+let verificationToken = ''; let verificationExpires = 0;
+let recaptchaWidgetIdReg = null; let recaptchaWidgetIdLogin = null;
+let sendCodeCooldown = false;
+
+const PRESET_AVATARS = [
+  'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1e1b4b"/><circle cx="50" cy="38" r="18" fill="#818cf8"/><path d="M20 88c4-18 18-26 30-26s26 8 30 26" fill="#6366f1"/></svg>'),
+  'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#064e3b"/><circle cx="50" cy="38" r="18" fill="#34d399"/><path d="M20 88c4-18 18-26 30-26s26 8 30 26" fill="#10b981"/></svg>'),
+  'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#3f1d2e"/><circle cx="50" cy="38" r="18" fill="#f472b6"/><path d="M20 88c4-18 18-26 30-26s26 8 30 26" fill="#ec4899"/></svg>')
+];
+
+function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { return null; } }
+function setSession(session) { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); }
+function removeSession() { localStorage.removeItem(SESSION_KEY); }
+function generateNumericId(email) { let hash = 0; for (let i = 0; i < email.length; i++) { hash = ((hash << 5) - hash) + email.charCodeAt(i); hash |= 0; } return String(Math.abs(hash)); }
+
+function sanitizeName(raw) {
+  let clean = String(raw || '');
+  if (clean.includes('@')) clean = clean.split('@')[0];
+  clean = clean.replace(/[ÃÂ]/g, '');
+  clean = clean.replace(/[^A-Za-zА-Яа-яЁёІіЇїЄєҐґ0-9_ -]/g, '');
+  clean = clean.replace(/\s+/g, ' ').trim();
+  return clean || 'User';
+}
+
+function isEmailLikeName(value) {
+  const v = String(value || '').trim();
+  return v.includes('@') || /\b(gmail|mail|yahoo|outlook|icloud|yandex|rambler|proton)\.(com|ru|ua|net|org)\b/i.test(v);
+}
+
+function copyTextToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  }
+  return fallbackCopy(text);
+}
+
+function fallbackCopy(text) {
+  return new Promise((resolve) => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch {}
+    document.body.removeChild(ta);
+    resolve();
+  });
+}
+
+function processSquareAvatarFile(file, onDone, onError) {
+  if (!file || !file.type.startsWith('image/')) {
+    if (onError) onError('Select an image file');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const size = 160;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      onDone(canvas.toDataURL('image/jpeg', 0.85));
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_CLOSED_SVG = '<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+document.querySelectorAll('.eye-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = document.getElementById(btn.getAttribute('data-target'));
+    if (!input) return;
+    const isHidden = input.type === 'password';
+    input.type = isHidden ? 'text' : 'password';
+    btn.innerHTML = isHidden ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
+    btn.title = isHidden ? 'Hide password' : 'Show password';
+  });
+});
+
+const gate = document.getElementById('gate'); const gateForm = document.getElementById('gateForm'); const loginForm = document.getElementById('loginForm');
+const profileSetupForm = document.getElementById('profileSetupForm');
+const setupAvatarPreview = document.getElementById('setupAvatarPreview');
+const setupProfileName = document.getElementById('setupProfileName');
+const avatarGrid = document.getElementById('avatarGrid');
+const avatarUploadInput = document.getElementById('avatarUploadInput');
+const gateSub = document.getElementById('gateSub');
+const loginEmail = document.getElementById('loginEmail'); const loginPassword = document.getElementById('loginPassword'); const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+const registerFooter = document.getElementById('registerFooter'); const loginFooter = document.getElementById('loginFooter');
+const showRegisterLink = document.getElementById('showRegisterLink'); const gateName = document.getElementById('gateName'); const gateEmail = document.getElementById('gateEmail');
+const gateCode = document.getElementById('gateCode'); const gatePassword = document.getElementById('gatePassword'); const gateMsg = document.getElementById('gateMsg');
+const sendCodeBtn = document.getElementById('sendCodeBtn'); const registerBtn = document.getElementById('registerBtn'); const accountBtn = document.getElementById('accountBtn');
+const accountBtnGearIcon = document.getElementById('accountBtnGearIcon');
+const accountBtnAvatar = document.getElementById('accountBtnAvatar');
+const showLoginLink = document.getElementById('showLoginLink');
+const profileModal = document.getElementById('profileModal'); const profileName = document.getElementById('profileName'); const profileId = document.getElementById('profileId');
+const profileIdRow = document.getElementById('profileIdRow');
+const profileEmail = document.getElementById('profileEmail'); const profileLoginBtn = document.getElementById('profileLoginBtn'); const profileLogoutBtn = document.getElementById('profileLogoutBtn');
+const profileHeaderBox = document.getElementById('profileHeaderBox');
+const profileAvatarImg = document.getElementById('profileAvatarImg');
+const changeAvatarBtn = document.getElementById('changeAvatarBtn');
+const profileAvatarUploadInput = document.getElementById('profileAvatarUploadInput');
+const usersTabBtn = document.getElementById('usersTabBtn'); const usersTabView = document.getElementById('usersTabView');
+const backToProfileBtn = document.getElementById('backToProfileBtn'); const usersListContent = document.getElementById('usersListContent');
+const profileInfo = document.getElementById('profileInfo'); const profileActions = document.getElementById('profileActions');
+
+let selectedSetupAvatar = PRESET_AVATARS[0];
+let pendingRegistrationSession = null;
+
+function initAvatarGrid() {
+  avatarGrid.innerHTML = '';
+  PRESET_AVATARS.forEach((src) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'avatar-option';
+    btn.innerHTML = `<img src="${src}" alt="Avatar option">`;
+    btn.addEventListener('click', () => {
+      selectedSetupAvatar = src;
+      setupAvatarPreview.src = src;
+    });
+    avatarGrid.appendChild(btn);
+  });
+}
+initAvatarGrid();
+
+avatarUploadInput.addEventListener('change', (e) => {
+  const file = e.target.files && e.target.files[0];
+  processSquareAvatarFile(
+    file,
+    (dataUrl) => {
+      selectedSetupAvatar = dataUrl;
+      setupAvatarPreview.src = selectedSetupAvatar;
+      hideGateMsg();
+    },
+    (errMsg) => showGateMsg(errMsg)
+  );
+});
+
+changeAvatarBtn.addEventListener('click', () => {
+  profileAvatarUploadInput.click();
+});
+
+profileAvatarImg.addEventListener('click', () => {
+  profileAvatarUploadInput.click();
+});
+
+profileAvatarUploadInput.addEventListener('change', (e) => {
+  const file = e.target.files && e.target.files[0];
+  processSquareAvatarFile(file, (dataUrl) => {
+    const session = getSession() || {};
+    const updatedSession = { ...session, avatar: dataUrl, profileCompleted: true };
+    setSession(updatedSession);
+    profileAvatarImg.src = dataUrl;
+    profileAvatarImg.style.display = 'block';
+    profileHeaderBox.style.display = 'flex';
+    refreshAccountBtn();
+  });
+});
+
+[gateName, setupProfileName].forEach(inp => {
+  inp.addEventListener('input', () => {
+    const filtered = inp.value.replace(/[^A-Za-zА-Яа-яЁёІіЇїЄєҐґ0-9_ -]/g, '');
+    if (inp.value !== filtered) inp.value = filtered;
+  });
+});
+
+function showGateMsg(text, type = 'error') { gateMsg.textContent = text; gateMsg.className = 'gate-msg ' + type; }
+function hideGateMsg() { gateMsg.className = 'gate-msg'; gateMsg.textContent = ''; }
+function refreshAccountBtn() {
+  const session = getSession();
+  accountBtn.title = (session && session.name) ? sanitizeName(session.name) : 'Account';
+  if (session && session.avatar) {
+    accountBtnAvatar.src = session.avatar;
+    accountBtnAvatar.style.display = 'block';
+    accountBtnGearIcon.style.display = 'none';
+  } else {
+    accountBtnAvatar.style.display = 'none';
+    accountBtnGearIcon.style.display = 'block';
+  }
+}
+function unlockSite() { gate.classList.add('hidden'); document.body.classList.remove('locked'); refreshAccountBtn(); }
+function showGate() { gate.classList.remove('hidden'); document.body.classList.add('locked'); hideGateMsg(); }
+
+function showProfileSetupStep(sessionData) {
+  pendingRegistrationSession = sessionData;
+  selectedSetupAvatar = sessionData.avatar || PRESET_AVATARS[0];
+  setupAvatarPreview.src = selectedSetupAvatar;
+  setupProfileName.value = sanitizeName(sessionData.name || '');
+  gateForm.hidden = true;
+  loginForm.hidden = true;
+  registerFooter.hidden = true;
+  loginFooter.hidden = true;
+  profileSetupForm.hidden = false;
+  gateSub.textContent = 'Set up your profile avatar and name';
+  hideGateMsg();
+  showGate();
+}
+
+profileSetupForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  hideGateMsg();
+  const rawName = setupProfileName.value.trim();
+  const finalName = sanitizeName(rawName);
+  if (isEmailLikeName(rawName)) { showGateMsg('Name cannot be an email address'); return; }
+  if (finalName.length < 3) { showGateMsg('Name must be at least 3 characters'); return; }
+
+  const base = pendingRegistrationSession || getSession() || {};
+  const completeSession = {
+    ...base,
+    name: finalName,
+    avatar: selectedSetupAvatar || PRESET_AVATARS[0],
+    profileCompleted: true
+  };
+  setSession(completeSession);
+  pendingRegistrationSession = null;
+  unlockSite();
+});
+
+profileIdRow.addEventListener('click', async () => {
+  const idVal = profileId.textContent.trim();
+  if (!idVal || idVal === '—') return;
+  await copyTextToClipboard(idVal);
+  const prev = profileId.textContent;
+  profileId.textContent = 'Copied';
+  setTimeout(() => {
+    const currSession = getSession();
+    profileId.textContent = (currSession && currSession.id) ? currSession.id : prev;
+  }, 1200);
+});
+
+profileLogoutBtn.addEventListener('click', () => {
+  removeSession();
+  closeProfileModal();
+  showAuthMode('register');
+  showGate();
+  refreshAccountBtn();
+});
+
+function openProfileModal() {
+const session = getSession();
+if (session) {
+  profileName.textContent = sanitizeName(session.name) || '—';
+  profileEmail.textContent = session.email || '—';
+  profileId.textContent = session.id || '—';
+  profileAvatarImg.src = session.avatar || PRESET_AVATARS[0];
+  profileAvatarImg.style.display = 'block';
+  profileHeaderBox.style.display = 'flex';
+  profileLoginBtn.style.display = 'none';
+  profileLogoutBtn.style.display = 'block';
+  usersTabBtn.style.display = 'block';
+}
+else {
+  profileName.textContent = '—';
+  profileId.textContent = '—';
+  profileEmail.textContent = '—';
+  profileHeaderBox.style.display = 'none';
+  profileLoginBtn.style.display = 'block';
+  profileLogoutBtn.style.display = 'none';
+  usersTabBtn.style.display = 'none';
+}
+usersTabView.classList.remove('active'); backToProfileBtn.classList.remove('active'); profileInfo.style.display = 'flex'; profileActions.style.display = 'flex';
+profileModal.classList.add('active');
+}
+function closeProfileModal() { profileModal.classList.remove('active'); }
+
+usersTabBtn.addEventListener('click', async () => {
+profileHeaderBox.style.display = 'none'; profileInfo.style.display = 'none'; profileActions.style.display = 'none'; usersTabView.classList.add('active'); backToProfileBtn.classList.add('active');
+usersListContent.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:20px;">Loading...</div>';
+const currentSession = getSession();
+try {
+const res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'get_users' }) });
+const data = await res.json();
+if (!res.ok || !data.ok) throw new Error(data.error || 'Failed');
+usersListContent.innerHTML = '';
+const users = data.users || {};
+const entries = Object.entries(users);
+if (entries.length === 0) { usersListContent.innerHTML = '<div style="text-align:center; color:var(--text-muted)">No users registered yet.</div>'; }
+else {
+for (const [rawKey, info] of entries) {
+const safeInfo = info || {};
+const rawName = (typeof safeInfo.name === 'string' && safeInfo.name.trim()) ? safeInfo.name : rawKey;
+const cleanName = sanitizeName(rawName);
+const userId = String(safeInfo.id || 'N/A');
+const userAvatar = safeInfo.avatar || (currentSession && String(currentSession.id) === userId && currentSession.avatar) || PRESET_AVATARS[0];
+const row = document.createElement('div');
+row.className = 'user-item';
+row.title = `Copy ID ${userId}`;
+row.innerHTML = `<div class="user-left"><img class="user-avatar-thumb" src="${userAvatar}" alt="Avatar"><span class="user-name">@${cleanName}</span></div><span class="user-id">ID: ${userId}</span>`;
+row.addEventListener('click', async () => {
+  await copyTextToClipboard(userId);
+});
+usersListContent.appendChild(row);
+}
+}
+} catch(e) { usersListContent.innerHTML = '<div style="text-align:center; color:var(--danger)">Failed to load users list.<br>Repo might be private or offline.</div>'; }
+});
+backToProfileBtn.addEventListener('click', () => {
+  usersTabView.classList.remove('active');
+  backToProfileBtn.classList.remove('active');
+  const session = getSession();
+  if (session) profileHeaderBox.style.display = 'flex';
+  profileInfo.style.display = 'flex';
+  profileActions.style.display = 'flex';
+});
+
+window.onRecaptchaLoad = function() {
+if (typeof grecaptcha !== 'undefined' && grecaptcha.render) {
+const regContainer = document.getElementById('captchaContainerReg'); const loginContainer = document.getElementById('captchaContainerLogin');
+if (regContainer && recaptchaWidgetIdReg === null) recaptchaWidgetIdReg = grecaptcha.render(regContainer, { sitekey: RECAPTCHA_SITE_KEY, theme: 'dark' });
+if (loginContainer && recaptchaWidgetIdLogin === null) recaptchaWidgetIdLogin = grecaptcha.render(loginContainer, { sitekey: RECAPTCHA_SITE_KEY, theme: 'dark' });
+}};
+(function waitForRecaptcha() { if (typeof grecaptcha !== 'undefined' && grecaptcha.render) window.onRecaptchaLoad(); else setTimeout(waitForRecaptcha, 100); })();
+function getRecaptchaResponse(isLogin) { const widgetId = isLogin ? recaptchaWidgetIdLogin : recaptchaWidgetIdReg; if (typeof grecaptcha !== 'undefined' && widgetId !== null) return grecaptcha.getResponse(widgetId); return ''; }
+function resetRecaptcha(isLogin) { const widgetId = isLogin ? recaptchaWidgetIdLogin : recaptchaWidgetIdReg; if (typeof grecaptcha !== 'undefined' && widgetId !== null) grecaptcha.reset(widgetId); }
+accountBtn.addEventListener('click', openProfileModal);
+profileLoginBtn.addEventListener('click', () => { closeProfileModal(); const session = getSession(); if (session && session.name) unlockSite(); else { showGate(); showAuthMode('login'); } });
+profileModal.addEventListener('click', (e) => { if (e.target === profileModal) closeProfileModal(); });
+
+function showAuthMode(mode) {
+const isLogin = mode === 'login';
+profileSetupForm.hidden = true;
+gateForm.hidden = isLogin;
+loginForm.hidden = !isLogin;
+registerFooter.hidden = isLogin;
+loginFooter.hidden = !isLogin;
+gateSub.textContent = isLogin ? 'Log in to your account' : 'Create an account to continue';
+hideGateMsg();
+resetRecaptcha(false);
+resetRecaptcha(true);
+}
+showLoginLink.addEventListener('click', () => showAuthMode('login')); showRegisterLink.addEventListener('click', () => showAuthMode('register'));
+
+sendCodeBtn.addEventListener('click', async () => {
+if (sendCodeCooldown) return; hideGateMsg(); const email = gateEmail.value.trim();
+if (!email || !email.includes('@')) { showGateMsg('Enter a valid email address'); return; }
+if (!WORKER_URL) { showGateMsg('Worker URL is not configured yet'); return; }
+const recaptchaResponse = getRecaptchaResponse(false); if (!recaptchaResponse) { showGateMsg('Please complete the captcha'); return; }
+sendCodeCooldown = true; sendCodeBtn.disabled = true; sendCodeBtn.textContent = 'Sending...';
+try {
+const res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'send_code', email, recaptcha: recaptchaResponse }) });
+const data = await res.json().catch(() => ({}));
+if (!res.ok || !data.ok) { showGateMsg(data.error || 'Failed to send code'); sendCodeBtn.disabled = false; sendCodeBtn.textContent = 'Send Code'; sendCodeCooldown = false; resetRecaptcha(false); return; }
+verificationToken = data.token; verificationExpires = data.expires; showGateMsg('Verification code sent to ' + email, 'success');
+let left = 30; sendCodeBtn.textContent = `${left}s`;
+const timer = setInterval(() => { left--; if (left <= 0) { clearInterval(timer); sendCodeBtn.disabled = false; sendCodeBtn.textContent = 'Send Code'; sendCodeCooldown = false; } else sendCodeBtn.textContent = `${left}s`; }, 1000);
+} catch { showGateMsg('Network error while sending code'); sendCodeBtn.disabled = false; sendCodeBtn.textContent = 'Send Code'; sendCodeCooldown = false; resetRecaptcha(false); }
+});
+
+loginForm.addEventListener('submit', async (e) => {
+e.preventDefault(); hideGateMsg(); const email = loginEmail.value.trim(); const password = loginPassword.value;
+const recaptchaResponse = getRecaptchaResponse(true);
+if (!email || !password) { showGateMsg('Enter your email and password'); return; }
+if (!recaptchaResponse) { showGateMsg('Please complete the captcha'); return; }
+loginSubmitBtn.disabled = true; loginSubmitBtn.textContent = 'Logging in...';
+try {
+const res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'login', email, password, recaptcha: recaptchaResponse }) });
+const data = await res.json().catch(() => ({}));
+if (!res.ok || !data.ok) { showGateMsg(data.error || 'Invalid email or password'); resetRecaptcha(true); return; }
+const user = data.user || data.account || data;
+const rawName = user.name || data.name || email.split('@')[0];
+const name = sanitizeName(rawName);
+const id = user.id || data.id || generateNumericId(email);
+const prevSession = getSession();
+const savedAvatar = (prevSession && prevSession.email === (user.email || data.email || email) && prevSession.avatar) ? prevSession.avatar : PRESET_AVATARS[0];
+setSession({ name, email: user.email || data.email || email, id: String(id), avatar: savedAvatar, profileCompleted: true }); loginPassword.value = ''; unlockSite();
+} catch { showGateMsg('Network error during login'); resetRecaptcha(true); } finally { loginSubmitBtn.disabled = false; loginSubmitBtn.textContent = 'Log in'; }
+});
+
+gateForm.addEventListener('submit', async (e) => {
+e.preventDefault(); hideGateMsg();
+const rawName = gateName.value.trim();
+const name = sanitizeName(rawName);
+const email = gateEmail.value.trim(); const code = gateCode.value.trim(); const password = gatePassword.value;
+if (isEmailLikeName(rawName)) { showGateMsg('Name cannot be an email address'); return; }
+if (name.length < 3) { showGateMsg('Name must be at least 3 characters without special symbols'); return; }
+if (password.length < 4) { showGateMsg('Password must be at least 4 characters'); return; }
+if (!verificationToken) { showGateMsg('Click "Send Code" and verify your email first'); return; }
+const recaptchaResponse = getRecaptchaResponse(false); if (!recaptchaResponse) { showGateMsg('Please complete the captcha'); return; }
+registerBtn.disabled = true; registerBtn.textContent = 'Registering...';
+try {
+const res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'register', name, email, code, password, token: verificationToken, expires: verificationExpires, recaptcha: recaptchaResponse }) });
+const data = await res.json().catch(() => ({}));
+if (!res.ok || !data.ok) { showGateMsg(data.error || 'Registration failed'); registerBtn.disabled = false; registerBtn.textContent = 'Register'; resetRecaptcha(false); return; }
+const numericId = generateNumericId(email);
+const draftSession = { name, email, id: numericId, profileCompleted: false };
+setSession(draftSession);
+registerBtn.disabled = false;
+registerBtn.textContent = 'Register';
+showProfileSetupStep(draftSession);
+} catch { showGateMsg('Network error during registration'); registerBtn.disabled = false; registerBtn.textContent = 'Register'; resetRecaptcha(false); }
+});
+
+async function handleDiscordCallbackIfPresent() {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+  const dcError = params.get('error');
+
+  if (dcError) {
+    window.history.replaceState({}, document.title, window.location.pathname);
+    showGate();
+    showAuthMode('register');
+    showGateMsg('Discord authorization cancelled or failed');
+    return false;
+  }
+
+  if (!code) return false;
+
+  window.history.replaceState({}, document.title, window.location.pathname);
+  showGate();
+  showAuthMode('register');
+  showGateMsg('Verifying Discord account...', 'success');
+
+  try {
+    const res = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'discord_auth',
+        code,
+        redirectUri: DISCORD_REDIRECT_URI
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok || !data.user) {
+      showGateMsg(data.error || 'Discord authentication failed');
+      return true;
+    }
+
+    const dcUser = data.user;
+    const cleanName = sanitizeName(dcUser.name || dcUser.global_name || dcUser.username || 'DiscordUser');
+    const prevSession = getSession();
+    const avatarUrl = dcUser.avatar || (prevSession && prevSession.avatar) || PRESET_AVATARS[0];
+    const nextSession = {
+      name: cleanName,
+      email: dcUser.email || '',
+      id: String(dcUser.id || dcUser.discordId || ''),
+      discordId: String(dcUser.discordId || dcUser.id || ''),
+      avatar: avatarUrl,
+      profileCompleted: Boolean(prevSession && prevSession.profileCompleted && prevSession.discordId === String(dcUser.discordId || dcUser.id || ''))
+    };
+    setSession(nextSession);
+    hideGateMsg();
+    if (!nextSession.profileCompleted) {
+      showProfileSetupStep(nextSession);
+    } else {
+      unlockSite();
+    }
+  } catch {
+    showGateMsg('Network error during Discord authentication');
+  }
+  return true;
+}
+
+(async function init() {
+  showAuthMode('register');
+  const handledDiscord = await handleDiscordCallbackIfPresent();
+  if (handledDiscord) return;
+
+  const session = getSession();
+  if (session && session.name) {
+    if (session.profileCompleted === false || !session.avatar) {
+      showProfileSetupStep(session);
+    } else {
+      unlockSite();
+    }
+  } else {
+    showGate();
+  }
+})();
+
+const showScriptBtn = document.getElementById('showScriptBtn'); const scriptBox = document.getElementById('scriptBox'); const copyBtn = document.getElementById('copyBtn'); const scriptText = document.getElementById('scriptText');
+showScriptBtn.addEventListener('click', () => { scriptBox.classList.toggle('visible'); showScriptBtn.textContent = scriptBox.classList.contains('visible') ? 'Close' : 'Get Script'; });
+copyBtn.addEventListener('click', () => { navigator.clipboard.writeText(scriptText.textContent).then(() => { copyBtn.textContent = 'Copied'; setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000); }); });
+const searchInput = document.getElementById('searchInput'); const gameCards = document.querySelectorAll('#gamesGrid .game-card'); const gamesCount = document.querySelector('.games-count');
+searchInput.addEventListener('input', (e) => { const term = e.target.value.toLowerCase(); let visible = 0; gameCards.forEach(card => { const match = card.getAttribute('data-title').toLowerCase().includes(term); card.style.display = match ? 'flex' : 'none'; if (match) visible++; }); gamesCount.textContent = `${visible} games`; });
+const imageModal = document.getElementById('imageModal'); const modalImage = document.getElementById('modalImage');
+document.querySelectorAll('.image-preview-trigger').forEach(trigger => { trigger.addEventListener('click', () => { modalImage.src = trigger.querySelector('img').src; imageModal.classList.add('active'); }); });
+imageModal.addEventListener('click', () => imageModal.classList.remove('active'));
+const featuresModal = document.getElementById('featuresModal'); const featuresList = document.getElementById('featuresList'); const featuresTitle = document.getElementById('featuresModalTitle');
+const featureData = { lostfront: ["Anti AFK", "Auto Pickup Ammo", "Custom FOV", "No Fog", "ESP", "Team Check", "Box", "Glow", "Skeleton", "Tracers", "Nickname", "Distance", "Health", "FPV Drone", "Aimbot", "Silent Aim"], spider: ["Anti Spider Web", "Anti AFK", "Fly", "Fly Speed", "WalkSpeed", "Noclip", "ESP Items", "ESP Players", "ESP Spiders"] };
+window.openFeatures = function(game) { featuresTitle.textContent = game === 'lostfront' ? 'The Lost Front' : 'Spider'; featuresList.innerHTML = ''; (featureData[game] || []).forEach(f => { const item = document.createElement('div'); item.className = 'feature-item'; item.innerHTML = `<div class="feature-bullet"></div><span>${f}</span>`; featuresList.appendChild(item); }); featuresModal.classList.add('active'); };
+featuresModal.addEventListener('click', (e) => { if (e.target === featuresModal) featuresModal.classList.remove('active'); });
+window.openVideo = function(src) { const win = window.open('', 'Showcase', 'width=1000,height=600'); if (win) win.document.write(`<html><body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;"><iframe width="100%" height="100%" src="${src}" frameborder="0" allowfullscreen></iframe></body></html>`); };
+
+function isEditableTarget(el) {
+  return Boolean(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable));
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'F12') {
+    e.preventDefault();
+    return false;
+  }
+  if (e.ctrlKey || e.metaKey) {
+    const k = e.key.toLowerCase();
+    if (isEditableTarget(e.target) && ['v', 'c', 'x', 'a', 'z', 'y'].includes(k)) {
+      return;
+    }
+    e.preventDefault();
+    return false;
+  }
+}, true);
+
+window.addEventListener('contextmenu', (e) => {
+  if (isEditableTarget(e.target)) {
+    return;
+  }
+  e.preventDefault();
+}, true);
+</script>
+</body>
+</html>
