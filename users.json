@@ -196,5 +196,11 @@
     "discordId": "860800815337832489",
     "email": "gbuska@outlook.com",
     "createdAt": 1797167040581
+  },
+  "DiscordUser": {
+    "id": "1468427879703642195",
+    "discordId": "1468427879703642195",
+    "email": "pacharapong9130@gmail.com",
+    "createdAt": 1797167565188
   }
 }
