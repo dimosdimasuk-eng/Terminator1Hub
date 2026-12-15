@@ -304,5 +304,11 @@
     "discordId": "1103927426175750165",
     "email": "catcommander01@gmail.com",
     "createdAt": 1797333353079
+  },
+  "inrare": {
+    "id": "1530349486",
+    "email": "iangalaxya17@gmail.com",
+    "password": "010203040506070809",
+    "createdAt": 1797344800800
   }
 }
