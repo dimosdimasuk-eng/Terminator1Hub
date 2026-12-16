@@ -317,10 +317,16 @@
     "password": "1405henrique",
     "createdAt": 1797365841494
   },
-  "ку_user": {
+  "ÐºÑ_user": {
     "id": "1227938139570569247",
     "discordId": "1227938139570569247",
     "email": "egorvasilevish06.03@gmail.com",
     "createdAt": 1797421918030
+  },
+  "duy": {
+    "id": "284511033",
+    "email": "ducduy123nh@gmail.com",
+    "password": "ducduysiucapdepzai",
+    "createdAt": 1797423029262
   }
 }
