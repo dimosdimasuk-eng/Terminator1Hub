@@ -317,7 +317,7 @@
     "password": "1405henrique",
     "createdAt": 1797365841494
   },
-  "ÐºÑ_user": {
+  "ÃÂºÃÂ_user": {
     "id": "1227938139570569247",
     "discordId": "1227938139570569247",
     "email": "egorvasilevish06.03@gmail.com",
@@ -328,5 +328,11 @@
     "email": "ducduy123nh@gmail.com",
     "password": "ducduysiucapdepzai",
     "createdAt": 1797423029262
+  },
+  "mkm": {
+    "id": "1577468630482952369",
+    "discordId": "1577468630482952369",
+    "email": "arc359@airfiberx.com",
+    "createdAt": 1797448682623
   }
 }
