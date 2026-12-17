@@ -317,7 +317,7 @@
     "password": "1405henrique",
     "createdAt": 1797365841494
   },
-  "ÃÂÃÂÃÂÃÂºÃÂÃÂÃÂÃÂ_user": {
+  "ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂºÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ_user": {
     "id": "1227938139570569247",
     "discordId": "1227938139570569247",
     "email": "egorvasilevish06.03@gmail.com",
@@ -346,5 +346,11 @@
     "discordId": "978228177228926997",
     "email": "thoeungsokleap2006@gmail.com",
     "createdAt": 1797513097465
+  },
+  "DiscordUser_3": {
+    "id": "1430235017422049323",
+    "discordId": "1430235017422049323",
+    "email": "marcosdaviaquino22@gmail.com",
+    "createdAt": 1797535978849
   }
 }
