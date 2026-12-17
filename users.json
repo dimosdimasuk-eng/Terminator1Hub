@@ -317,7 +317,7 @@
     "password": "1405henrique",
     "createdAt": 1797365841494
   },
-  "ÃÂºÃÂ_user": {
+  "ÃÂÃÂºÃÂÃÂ_user": {
     "id": "1227938139570569247",
     "discordId": "1227938139570569247",
     "email": "egorvasilevish06.03@gmail.com",
@@ -334,5 +334,11 @@
     "discordId": "1577468630482952369",
     "email": "arc359@airfiberx.com",
     "createdAt": 1797448682623
+  },
+  "Delmo": {
+    "id": "1534140505854840994",
+    "discordId": "1534140505854840994",
+    "email": "esmettcortez7@gmail.com",
+    "createdAt": 1797482343890
   }
 }
