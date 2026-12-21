@@ -100,5 +100,11 @@
     "email": "kentarik228737@gmail.com",
     "password": "promoshka123",
     "createdAt": 1797879753720
+  },
+  "randomkid": {
+    "id": "513325454",
+    "email": "haruntelalovic6@gmail.com",
+    "password": "RandomKidYams",
+    "createdAt": 1797881602715
   }
 }
