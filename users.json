@@ -118,5 +118,11 @@
     "discordId": "1381606288483553291",
     "email": "dimosdimasuk@gmail.com",
     "createdAt": 1797892259481
+  },
+  "Nathan Jones": {
+    "id": "175684859",
+    "email": "uknowvoid@gmail.com",
+    "password": "kakachi2000",
+    "createdAt": 1797900778885
   }
 }
