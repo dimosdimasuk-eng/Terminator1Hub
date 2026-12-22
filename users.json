@@ -124,5 +124,11 @@
     "email": "uknowvoid@gmail.com",
     "password": "kakachi2000",
     "createdAt": 1797900778885
+  },
+  "DiscordUser_1": {
+    "id": "1427759711301926964",
+    "discordId": "1427759711301926964",
+    "email": "discord_1427759711301926964@discord.local",
+    "createdAt": 1797907071563
   }
 }
