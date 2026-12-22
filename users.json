@@ -142,5 +142,11 @@
     "discordId": "1271438100991578278",
     "email": "butappi6142@gmail.com",
     "createdAt": 1797931627425
+  },
+  "marco": {
+    "id": "2069858627",
+    "email": "marcoseduardobonfimdasilva@gmail.com",
+    "password": "40028922",
+    "createdAt": 1797954040717
   }
 }
