@@ -221,10 +221,16 @@
     "email": "mostmatured69@gmail.com",
     "createdAt": 1798796374500
   },
-  "Мефисто": {
+  "ÐÐµÑÐ¸ÑÑÐ¾": {
     "id": "1585656613337829419",
     "discordId": "1585656613337829419",
     "email": "antonshkamenfatisto@gmail.com",
     "createdAt": 1798802726425
+  },
+  "Terminator1": {
+    "id": "1398831932",
+    "email": "terminator1hub@gmail.com",
+    "password": "7ALSpJ3cxFZ8fwg",
+    "createdAt": 1798830803524
   }
 }
