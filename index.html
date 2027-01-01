@@ -545,7 +545,7 @@ Discord
 </div>
 <div class="card game-card" data-title="The Lost Front">
 <div class="card-image image-preview-trigger"><img src="https://plain-eeur-prod-public.komododecks.com/202611/09/a79tveMLPC0qh5Ud5462/image.jpg" alt="The Lost Front script Image"></div>
-<div class="card-content"><div class="game-title">The Lost Front</div><div class="game-playing">20 features</div><div class="status-row"><div class="status-dot"></div>Working</div><div class="card-actions"><a href="get-key.html" class="btn-getkey"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>Get key</a><button class="btn-getkey showcase-btn" onclick="openVideo('https://www.youtube.com/embed/dyyogYx5y4g?autoplay=1')"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>Showcase</button><button class="btn-getkey features-btn" onclick="openFeatures('lostfront')"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>Features</button></div></div>
+<div class="card-content"><div class="game-title">The Lost Front</div><div class="game-playing">20 features</div><div class="status-row"><div class="status-dot"></div>Working</div><div class="card-actions"><a href="get-key.html" class="btn-getkey"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>Get key</a><button class="btn-getkey showcase-btn" onclick="openVideo('https://www.youtube.com/embed/dyyogYx5y4g?autoplay=1')"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>Showcase</button><button class="btn-getkey features-btn" onclick="openFeatures('lostfront')"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>function</button></div></div>
 </div>
 <div class="card game-card" data-title="Spider">
 <div class="card-image image-preview-trigger"><img src="https://tr.rbxcdn.com/180DAY-fb32d5180233429640a086ec943ad24f/500/280/Image/Jpeg/noFilter" alt="Spider script Image"></div>
@@ -808,8 +808,133 @@ const imageModal = document.getElementById('imageModal'); const modalImage = doc
 document.querySelectorAll('.image-preview-trigger').forEach(trigger => { trigger.addEventListener('click', () => { modalImage.src = trigger.querySelector('img').src; imageModal.classList.add('active'); }); });
 imageModal.addEventListener('click', () => imageModal.classList.remove('active'));
 const featuresModal = document.getElementById('featuresModal'); const featuresList = document.getElementById('featuresList'); const featuresTitle = document.getElementById('featuresModalTitle');
+const SITE_ORIGIN = 'https://terminator1-hub.pages.dev';
+const LOST_FRONT_FUNCTION_PATH = '/thelostfront-function';
 const featureData = { lostfront: ["Anti AFK", "Auto Pickup Ammo", "Custom FOV", "No Fog", "ESP", "Team Check", "Box", "Glow", "Skeleton", "Tracers", "Nickname", "Distance", "Health", "FPV Drone", "Aimbot", "Silent Aim"], spider: ["Anti Spider Web", "Anti AFK", "Fly", "Fly Speed", "WalkSpeed", "Noclip", "ESP Items", "ESP Players", "ESP Spiders"] };
-const lostFrontSettings = {"Anti AFK": {"desc": "Prevents being kicked for inactivity.", "rows": []}, "Auto Pickup Ammo": {"desc": "Automatically picks up nearby ammo and weapons.", "rows": [["Distance (⋯ button)", "15 to 50, default 15"], ["Items", "AK-12, AK-74M, AKS-74U, AK-74U, AK-74, AKM, SVD, RPG, RPG-7, RPG-22, PKM, Makarov, M16, M16A1, VSS, SKS, RPK, Saiga12, Ammo"]]}, "Custom FOV": {"desc": "Changes the camera field of view.", "rows": [["FOV", "70 to 120, default 70"]]}, "No Fog": {"desc": "Removes fog and atmosphere haze.", "rows": []}, "ESP": {"desc": "Player visuals. Enable switches it on; the rest are set below.", "rows": [["Enable", "Turns ESP on"], ["Team Check", "Hides your teammates"], ["Max Distance", "100 to 5000, default 3000"], ["Font style", "Code, RobotoMono, SourceSans, Gotham, Arcade, Ubuntu, Fantasy (default Fantasy)"]]}, "Team Check": {"desc": "Team check for ESP. Hides teammates.", "rows": []}, "Box": {"desc": "Box:", "rows": [["Show dead", "Box for dead bodies"], ["Style", "Container or circle"], ["Roundness", "0 to 50"], ["Thickness", "1 to 5"], ["Transparency", "0 to 100"]]}, "Glow": {"desc": "Highlight outline around players.", "rows": [["Show dead", "Glow for dead bodies"], ["Glow transparency", "0 to 100%, default 50%"]]}, "Skeleton": {"desc": "Draws the player skeleton from joints.", "rows": [["Show dead", "Skeleton for dead bodies"], ["Skeleton color", "Color picker, default white"]]}, "Tracers": {"desc": "Line from a point on screen to the player.", "rows": [["Origin", "Bottom, Center or Top"], ["Tracer color", "Color picker, default white"]]}, "Nickname": {"desc": "Shows the player's name.", "rows": [["Show dead", "Name for dead bodies"], ["Position", "Top, Bottom, Left or Right"], ["Text size", "5 to 30, default 10"]]}, "Distance": {"desc": "Shows the distance to the player in studs.", "rows": [["Show dead", "Distance for dead bodies"], ["Position", "Top, Bottom, Left or Right"], ["Text size", "5 to 30, default 10"]]}, "Health": {"desc": "Shows the player's health.", "rows": [["Show dead", "Status for dead bodies"], ["Style", "Text (number) or Bar"], ["Position", "Top, Bottom, Left or Right"], ["Text size", "5 to 30, default 10"]]}, "FPV Drone": {"desc": "Highlights FPV drones on the map.", "rows": [["Enable", "Shows drones"], ["Box", "Drone box. Thickness and transparency adjustable"], ["Team Check", "Hides your team's drones"], ["Distance", "Distance to the drone. Position and text size adjustable (8 to 20)"]]}, "Aimbot": {"desc": "Aims at the nearest target inside the FOV circle.", "rows": [["Enable", "Turns Aimbot on"], ["Aim key", "Activation key, default E"], ["Aim mode", "Hold, Toggle or Always"], ["FOV", "30 to 500, default 150"], ["Smoothness", "1 to 50, default 2"], ["FOV circle", "Shows the circle and its color"], ["Target bone", "Head, Torso or HumanoidRootPart"], ["Team Check", "Do not aim at teammates"], ["Wall Check", "Do not aim through walls"], ["Max Distance", "100 to 5000, default 3000"]]}, "Silent Aim": {"desc": "Redirects shots to the target without moving the crosshair.", "rows": [["Enable", "Turns Silent Aim on"], ["Team Check", "Do not target teammates"], ["FOV circle", "Shows the circle and its color"], ["FOV", "30 to 800, default 300"], ["Max Distance", "100 to 10000, default 5000"]]}};
+const lostFrontSettings = {
+  "Anti AFK": { "desc": "Anti AFK:", "rows": [["Status", "Prevents inactivity kick"]] },
+  "Auto Pickup Ammo": {
+    "desc": "Auto Pickup Ammo:",
+    "rows": [
+      ["Distance (⋯ button)", "15 to 50, default 15"]
+    ]
+  },
+  "Custom FOV": { "desc": "Custom FOV:", "rows": [["FOV", "70 to 120, default 70"]] },
+  "No Fog": { "desc": "No Fog:", "rows": [["Status", "Removes fog and haze"]] },
+  "ESP": {
+    "desc": "ESP:",
+    "rows": [
+      ["Enable", "On / Off"],
+      ["Team Check", "Hides teammates"],
+      ["Max Distance", "100 to 5000, default 3000"],
+      ["Font style", "Code, RobotoMono, SourceSans, Gotham, Arcade, Ubuntu, Fantasy (default Fantasy)"]
+    ]
+  },
+  "Team Check": { "desc": "Team Check:", "rows": [["ESP", "Hides teammates"]] },
+  "Box": {
+    "desc": "Box:",
+    "rows": [
+      ["Show dead", "Box for dead bodies"],
+      ["Style", "Container or circle"],
+      ["Roundness", "0 to 50"],
+      ["Thickness", "1 to 5"],
+      ["Transparency", "0 to 100"]
+    ]
+  },
+  "Glow": {
+    "desc": "Glow:",
+    "rows": [
+      ["Show dead", "Glow for dead bodies"],
+      ["Glow transparency", "0 to 100%, default 50%"]
+    ]
+  },
+  "Skeleton": {
+    "desc": "Skeleton:",
+    "rows": [
+      ["Show dead", "Skeleton for dead bodies"],
+      ["Skeleton color", "Color picker, default white"]
+    ]
+  },
+  "Tracers": {
+    "desc": "Tracers:",
+    "rows": [
+      ["Origin", "Bottom, Center or Top"],
+      ["Tracer color", "Color picker, default white"]
+    ]
+  },
+  "Nickname": {
+    "desc": "Nickname:",
+    "rows": [
+      ["Show dead", "Name for dead bodies"],
+      ["Position", "Top, Bottom, Left or Right"],
+      ["Text size", "5 to 30, default 10"]
+    ]
+  },
+  "Distance": {
+    "desc": "Distance:",
+    "rows": [
+      ["Show dead", "Distance for dead bodies"],
+      ["Position", "Top, Bottom, Left or Right"],
+      ["Text size", "5 to 30, default 10"]
+    ]
+  },
+  "Health": {
+    "desc": "Health:",
+    "rows": [
+      ["Show dead", "Status for dead bodies"],
+      ["Style", "Text (number) or Bar"],
+      ["Position", "Top, Bottom, Left or Right"],
+      ["Text size", "5 to 30, default 10"]
+    ]
+  },
+  "FPV Drone": {
+    "desc": "FPV Drone:",
+    "rows": [
+      ["Enable", "On / Off"],
+      ["Box", "Thickness and transparency adjustable"],
+      ["Team Check", "Hides team drones"],
+      ["Distance", "Position and text size (8 to 20)"]
+    ]
+  },
+  "Aimbot": {
+    "desc": "Aimbot:",
+    "rows": [
+      ["Enable", "On / Off"],
+      ["Aim key", "Default E"],
+      ["Aim mode", "Hold, Toggle or Always"],
+      ["FOV", "30 to 500, default 150"],
+      ["Smoothness", "1 to 50, default 2"],
+      ["FOV circle", "Visibility and color"],
+      ["Target bone", "Head, Torso or HumanoidRootPart"],
+      ["Team Check", "Ignores teammates"],
+      ["Wall Check", "Ignores behind walls"],
+      ["Max Distance", "100 to 5000, default 3000"]
+    ]
+  },
+  "Silent Aim": {
+    "desc": "Silent Aim:",
+    "rows": [
+      ["Enable", "On / Off"],
+      ["Team Check", "Ignores teammates"],
+      ["FOV circle", "Visibility and color"],
+      ["FOV", "30 to 800, default 300"],
+      ["Max Distance", "100 to 10000, default 5000"]
+    ]
+  }
+};
+const prevUrlBeforeFeatures = window.location.pathname + window.location.search + window.location.hash;
+function setLostFrontDomainUrl() {
+  if (window.location.origin === SITE_ORIGIN) {
+    try { window.history.pushState({ features: 'lostfront' }, '', LOST_FRONT_FUNCTION_PATH); } catch {}
+  } else {
+    try { window.history.pushState({ features: 'lostfront' }, '', LOST_FRONT_FUNCTION_PATH); } catch {}
+  }
+}
+function restoreUrlAfterFeatures() {
+  if (window.location.pathname !== prevUrlBeforeFeatures.split(/[?#]/)[0]) {
+    try { window.history.replaceState({}, document.title, prevUrlBeforeFeatures); } catch {}
+  }
+}
 function renderFeatureDetail(name) {
   const info = lostFrontSettings[name] || { desc: '', rows: [] };
   featuresList.innerHTML = '';
@@ -829,7 +954,7 @@ function renderFeatureDetail(name) {
   if (info.rows.length === 0) {
     const none = document.createElement('p');
     none.className = 'feature-detail-desc';
-    none.textContent = 'No extra settings. Toggle it on in the menu.';
+    none.textContent = 'No extra settings.';
     featuresList.appendChild(none);
     return;
   }
@@ -848,7 +973,13 @@ function renderFeatureDetail(name) {
   });
 }
 window.openFeatures = function(game) {
-  featuresTitle.textContent = game === 'lostfront' ? 'The Lost Front' : 'Spider';
+  if (game === 'lostfront') {
+    featuresTitle.textContent = SITE_ORIGIN + LOST_FRONT_FUNCTION_PATH;
+    setLostFrontDomainUrl();
+  } else {
+    restoreUrlAfterFeatures();
+    featuresTitle.textContent = 'Spider';
+  }
   featuresList.innerHTML = '';
   (featureData[game] || []).forEach(f => {
     const item = document.createElement('div');
@@ -856,14 +987,19 @@ window.openFeatures = function(game) {
     item.innerHTML = `<div class="feature-bullet"></div><span></span>`;
     item.querySelector('span').textContent = f;
     if (game === 'lostfront') item.addEventListener('click', () => {
-      featuresTitle.textContent = 'The Lost Front';
+      featuresTitle.textContent = SITE_ORIGIN + LOST_FRONT_FUNCTION_PATH;
       renderFeatureDetail(f);
     });
     featuresList.appendChild(item);
   });
   featuresModal.classList.add('active');
 };
-featuresModal.addEventListener('click', (e) => { if (e.target === featuresModal) featuresModal.classList.remove('active'); });
+featuresModal.addEventListener('click', (e) => {
+  if (e.target === featuresModal) {
+    featuresModal.classList.remove('active');
+    restoreUrlAfterFeatures();
+  }
+});
 window.openVideo = function(src) { const win = window.open('', 'Showcase', 'width=1000,height=600'); if (win) win.document.write(`<html><body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;"><iframe width="100%" height="100%" src="${src}" frameborder="0" allowfullscreen></iframe></body></html>`); };
 
 function isEditableTarget(el) {
