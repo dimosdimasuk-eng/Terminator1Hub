@@ -116,6 +116,7 @@ main { flex: 1; display: flex; flex-direction: column; align-items: center; padd
 .image-modal img { max-width: 90%; max-height: 90%; object-fit: contain; border-radius: 4px; box-shadow: 0 0 50px rgba(0,0,0,0.8); }
 .features-modal .modal-content { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 32px; max-width: 500px; width: 90%; text-align: center; position: relative; }
 .features-modal .modal-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 24px; color: var(--text-main); }
+.features-modal .modal-title:empty { display: none; margin-bottom: 0; }
 .features-list { display: flex; flex-direction: column; gap: 12px; text-align: left; max-height: 60vh; overflow-y: auto; padding-right: 10px; }
 .features-list::-webkit-scrollbar { width: 4px; } .features-list::-webkit-scrollbar-thumb { background: #3a3a48; border-radius: 4px; }
 .feature-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.95rem; color: var(--text-muted); font-weight: 500; }
@@ -924,11 +925,7 @@ const lostFrontSettings = {
 };
 const prevUrlBeforeFeatures = window.location.pathname + window.location.search + window.location.hash;
 function setLostFrontDomainUrl() {
-  if (window.location.origin === SITE_ORIGIN) {
-    try { window.history.pushState({ features: 'lostfront' }, '', LOST_FRONT_FUNCTION_PATH); } catch {}
-  } else {
-    try { window.history.pushState({ features: 'lostfront' }, '', LOST_FRONT_FUNCTION_PATH); } catch {}
-  }
+  try { window.history.pushState({ features: 'lostfront' }, '', LOST_FRONT_FUNCTION_PATH); } catch {}
 }
 function restoreUrlAfterFeatures() {
   if (window.location.pathname !== prevUrlBeforeFeatures.split(/[?#]/)[0]) {
@@ -974,7 +971,7 @@ function renderFeatureDetail(name) {
 }
 window.openFeatures = function(game) {
   if (game === 'lostfront') {
-    featuresTitle.textContent = SITE_ORIGIN + LOST_FRONT_FUNCTION_PATH;
+    featuresTitle.textContent = '';
     setLostFrontDomainUrl();
   } else {
     restoreUrlAfterFeatures();
@@ -987,7 +984,7 @@ window.openFeatures = function(game) {
     item.innerHTML = `<div class="feature-bullet"></div><span></span>`;
     item.querySelector('span').textContent = f;
     if (game === 'lostfront') item.addEventListener('click', () => {
-      featuresTitle.textContent = SITE_ORIGIN + LOST_FRONT_FUNCTION_PATH;
+      featuresTitle.textContent = '';
       renderFeatureDetail(f);
     });
     featuresList.appendChild(item);
